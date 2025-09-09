@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # FastAPI Backend
+  audio-enigma-api:
+    build:
+      context: ./real_time/python
+      dockerfile: Dockerfile
+    container_name: audio-enigma-api
+    ports:
+      - "4001:4001"
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./real_time:/app/real_time
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - audio-enigma-network
+
+  # Next.js Frontend
+  audio-enigma-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: audio-enigma-web
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://localhost:4001
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - audio-enigma-api
+    restart: unless-stopped
+    networks:
+      - audio-enigma-network
+
+networks:
+  audio-enigma-network:
+    driver: bridge
+
+volumes:
+  node_modules:
+  next_cache:

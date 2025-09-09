@@ -1,0 +1,19 @@
+{
+  "f0_min": 80,
+  "f0_max": 400,
+  "update_interval": 100,
+  "plot_duration": 5.0,
+  "rms_threshold_db": -60.0,
+  "jitter_ymax": 3.0,
+  "jitter_window_size": 20,
+  "sample_rate": 11025,
+  "block_size": 128,
+  "aubio_buffer": 256,
+  "aubio_hop": 128,
+  "font_main": "Arial",
+  "font_size_label": 12,
+  "font_size_button": 14,
+  "font_size_title": 24,
+  "window_width": 1600,
+  "window_height": 900
+}

@@ -1,0 +1,14 @@
+cffi
+contourpy
+cycler
+fonttools
+kiwisolver
+matplotlib
+numpy
+packaging
+pillow
+pycparser
+pyparsing
+python-dateutil
+six
+sounddevice

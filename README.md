@@ -1,31 +1,31 @@
-# Next.js 15 Starter (shadcn) [[LIVE DEMO](https://nextjs-15-starter-shadcn.vercel.app/)]
+# Audio Enigma - Gerçek Zamanlı Ses Jitter Analizi
 
-![MIT License](https://img.shields.io/badge/license-MIT-blue) [![TypeScript](https://badgen.net/badge/icon/typescript?icon=typescript&label)](https://typescriptlang.org) ![ESLint](https://img.shields.io/badge/code%20style-eslint-brightgreen) ![GitHub stars](https://img.shields.io/github/stars/siddharthamaity/nextjs-15-starter-shadcn?style=social) ![GitHub forks](https://img.shields.io/github/forks/siddharthamaity/nextjs-15-starter-shadcn?style=social) [![Say Thanks!](https://img.shields.io/badge/Say%20Thanks-!-1EAEDB.svg)](https://saythanks.io/to/siddharthamaity)
+![MIT License](https://img.shields.io/badge/license-MIT-blue) [![TypeScript](https://badgen.net/badge/icon/typescript?icon=typescript&label)](https://typescriptlang.org) ![ESLint](https://img.shields.io/badge/code%20style-eslint-brightgreen)
 
-*This is the Tailwind version for Next.js 15 Starter, you may be interested in other templates too -*
-- [**Next.js 15 Starter Core**](https://github.com/SiddharthaMaity/nextjs-15-starter-core)
-- [**Next.js 15 Starter with Tailwind CSS**](https://github.com/SiddharthaMaity/nextjs-15-starter-tailwind)
+**Audio Enigma**, ses biofeedback terapisi için gerçek zamanlı ses jitter analizi ve görsel geri bildirim sağlayan modern bir web uygulamasıdır. Ses kalitesi değerlendirmesi ve ses terapisi uygulamaları için tasarlanmıştır.
 
-Welcome to the **Next.js 15 Starter** repository! This starter template is built with Next.js 15, React 19, TypeScript 5, Tailwind CSS 3, Shadcn UI and comes packed with several powerful tools and configurations to accelerate your project setup and streamline development workflows using VS Code.
+![Audio Enigma Screenshot](public/images/screenshot1.png)
 
-![Next.js 15 Starter Shadcn](public/images/screenshot1.png)
+![Audio Enigma Dark Mode](public/images/screenshot2.png)
 
-![Next.js 15 Starter Shadcn](public/images/screenshot2.png)
+## 🎯 Özellikler
 
-## 🚀 What's Included
+- **Gerçek Zamanlı Ses Analizi**: WebSocket tabanlı anlık ses işleme
+- **Jitter Hesaplama**: Ses kalitesi için hassas jitter analizi
+- **Biofeedback**: Görsel geri bildirim ile ses terapisi desteği
+- **Modern Arayüz**: Shadcn UI ile şık ve minimalist tasarım
+- **Tema Desteği**: Açık/koyu tema ve sistem teması
+- **Türkçe Arayüz**: Tamamen Türkçe kullanıcı deneyimi
+- **Responsive Tasarım**: Tüm cihazlarda uyumlu
 
-- **Next.js 15**
-- **React 19**
-- **TypeScript 5**
-- **ESLint 9**
-- **Prettier 3**
-- **Tailwind CSS 4**
-- **Shadcn UI**
-- **App Directory**
-- **System, Light & Dark Mode**
-- **Next.js Bundle Analyzer**
-- **Dockerfile** with Node.js 22.18.0 (Alpine)
-- **Dockerfile.bun** with Bun 1.2.20 (Alpine)
+## 🛠️ Teknoloji Stack
+
+- **Frontend**: Next.js 15, React 19, TypeScript 5
+- **UI**: Shadcn UI, Tailwind CSS 4
+- **Backend**: FastAPI, Python
+- **Ses İşleme**: aubio, Web Audio API
+- **İletişim**: WebSocket (gerçek zamanlı)
+- **Tema**: next-themes (sistem/açık/koyu)
 
 ### 🛠️ ESLint Plugins
 
@@ -65,89 +65,93 @@ To enhance development experience, install the following VS Code extensions:
 - [**Markdown All in One**](https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one)
 
 
-## 🏁 Getting Started
+## 🚀 Kurulum ve Çalıştırma
 
-### Prerequisites
+### Gereksinimler
 
-- **Bun**: Version 1.2.20 or higher OR
-- **Node.js**: Version 20.18.0 or higher
-- **Docker**: For containerized deployment (optional but recommended)
+- **Node.js**: 18.0 veya üstü
+- **Python**: 3.8 veya üstü
+- **Mikrofon**: Ses girişi için gerekli
 
-### Installation
+### Backend Kurulumu
 
-1. **Clone the Repository**:
+1. **Python API Bağımlılıklarını Yükleyin**:
     ```bash
-    git clone https://github.com/siddharthamaity/nextjs-15-starter-shadcn.git
-    cd nextjs-15-starter-shadcn
+    cd real_time/python
+    pip install -r requirements_api.txt
     ```
 
-2. **Install Dependencies**:
+2. **FastAPI Sunucusunu Başlatın**:
+    ```bash
+    python api_server.py
+    ```
+    Sunucu `http://localhost:4001` adresinde çalışacaktır.
+
+### Frontend Kurulumu
+
+1. **Bağımlılıkları Yükleyin**:
     ```bash
     npm install
-    # or with Yarn
+    # veya
     yarn install
-    # or with pnpm
-    pnpm install
-    # or with Bun
-    bun install
     ```
 
-3. **Run Development Server**:
+2. **Geliştirme Sunucusunu Başlatın**:
     ```bash
     npm run dev
-    # or with Yarn
+    # veya
     yarn dev
-    # or with pnpm
-    pnpm dev
-    # or with Bun
-    bun dev
     ```
+    Uygulama `http://localhost:3000` adresinde çalışacaktır.
 
-4. **Build for Production**:
+3. **Üretim İçin Derleyin**:
     ```bash
     npm run build
-    # or with Yarn
-    yarn build
-    # or with pnpm
-    pnpm build
-    # or with Bun
-    bun run build
+    npm start
     ```
 
-### 🐳 Docker Setup
+## 📱 Kullanım
 
-To use Docker, make sure Docker is installed on your machine. Then, build and run the Docker container:
+1. **Backend ve Frontend'i Başlatın**: Yukarıdaki kurulum adımlarını takip edin
+2. **Mikrofon İzni Verin**: Tarayıcı mikrofon erişimi istediğinde izin verin
+3. **Bağlantıyı Kontrol Edin**: "Bağlandı" durumunu görün
+4. **Kaydı Başlatın**: Yeşil "Kaydı Başlat" butonuna tıklayın
+5. **Konuşun**: Mikrofona konuşarak gerçek zamanlı analizi görün
+6. **Sonuçları İzleyin**: Jitter yüzdesi ve kalite göstergelerini takip edin
 
-```bash
-docker build . -t nextjs-starter-shadcn
-# or if using Bun
-docker build . -t nextjs-starter-shadcn -f Dockerfile.bun
+## 🎨 Tema Desteği
 
-docker run -p 3000:3000 nextjs-starter-shadcn
-```
+Uygulama üç tema modunu destekler:
+- **Açık Tema**: Beyaz arka plan, koyu metin
+- **Koyu Tema**: Siyah arka plan, açık metin  
+- **Sistem**: İşletim sistemi temasını takip eder
 
-### ☁ Try it in the Cloud
+Sağ üst köşedeki tema değiştirici ile kolayca geçiş yapabilirsiniz.
 
-[![Open in VS Code](https://img.shields.io/badge/Open%20in-VS%20Code-blue?logo=visualstudiocode)](https://vscode.dev/github/SiddharthaMaity/nextjs-15-starter-shadcn)
+## 📊 Jitter Değerlendirme Skalası
 
-[![Open in GitHub Codespaces](https://img.shields.io/badge/Open%20in-GitHub%20Codespaces-blue?logo=github)](https://codespaces.new/SiddharthaMaity/nextjs-15-starter-shadcn)
+- **Mükemmel**: < 0.5% (Yeşil)
+- **İyi**: 0.5% - 1.0% (Sarı)
+- **Orta**: 1.0% - 2.0% (Turuncu)
+- **Zayıf**: > 2.0% (Kırmızı)
 
-[![Open in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/SiddharthaMaity/nextjs-15-starter-shadcn)
+## 🔧 Ayarlanabilir Parametreler
 
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/SiddharthaMaity/nextjs-15-starter-shadcn)
+- **F0 Min/Max**: Temel frekans aralığı (Hz)
+- **dB Eşiği**: Mikrofon hassasiyeti
+- **Süre**: Grafik zaman penceresi (saniye)
+- **Jitter Y Max**: Grafik ölçeklendirmesi (%)
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz_small.svg)](https://stackblitz.com/github/SiddharthaMaity/nextjs-15-starter-shadcn)
+## 📚 Daha Fazla Bilgi
 
-[![Open in Repl.it](https://replit.com/badge/github/SiddharthaMaity/nextjs-15-starter-shadcn)](https://replit.com/github/SiddharthaMaity/nextjs-15-starter-shadcn)
+Detaylı API dokümantasyonu ve uygulama rehberi için `docs/` klasörüne bakın:
+- `fastapi-documentation.md`: FastAPI backend dokümantasyonu
+- `nextjs-implementation-guide.md`: Uygulama rehberi ve kullanım kılavuzu
 
-[![Open in Glitch](https://img.shields.io/badge/Open%20in-Glitch-blue?logo=glitch)](https://glitch.com/edit/#!/import/github/SiddharthaMaity/nextjs-15-starter-shadcn)
+## 📄 Lisans
 
-[![Open in Codeanywhere](https://codeanywhere.com/img/open-in-codeanywhere-btn.svg)](https://app.codeanywhere.com/#https://github.com/SiddharthaMaity/nextjs-15-starter-shadcn)
-
-### License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+Bu proje MIT Lisansı altında lisanslanmıştır. Detaylar için [LICENSE](LICENSE) dosyasına bakın.
 
 ---
 
-<p style="text-align: center;"> With ❤️ from 🇮🇳 </p>
+<p style="text-align: center;"> ❤️ ile geliştirildi </p>
